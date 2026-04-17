@@ -78,3 +78,4 @@ CareerRise is a full-stack job portal application built using the MERN stack (Mo
 6.  Open the Project in your browser at `http://localhost:5173`.
 
 7.  Verify the backend API by visiting `http://localhost:<PORT>` in your browser.
+# Career-Rise
