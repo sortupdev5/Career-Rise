@@ -13,7 +13,8 @@ const isAuthenticated = async (req,res,next) => {
         req.id = decoded.userId;
         next();
     } catch (error) {
-        console.error(error);   
+        console.error(error);
+        return res.status(401).json({ message: "User not authenticated" });
     }
 }
 

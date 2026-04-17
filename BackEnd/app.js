@@ -26,7 +26,7 @@ const corsOptions = {
     }
     if (allowed.length === 0) {
       if (process.env.VERCEL) {
-        return callback(new Error("FRONTEND_URL is required on Vercel"));
+        return callback(null, false);
       }
       return callback(null, true);
     }
@@ -41,6 +41,10 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+app.get("/health", (_req, res) => {
+  res.status(200).type("text/plain").send("ok");
+});
 
 let dbInitPromise;
 app.use(async (req, res, next) => {
@@ -69,7 +73,9 @@ app.use((err, req, res, next) => {
     return next(err);
   }
   console.error(err);
-  res.status(500).json({ message: err.message || "Internal server error" });
+  const message =
+    err instanceof Error ? err.message : "Internal server error";
+  res.status(500).json({ message });
 });
 
 export default app;
