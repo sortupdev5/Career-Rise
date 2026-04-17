@@ -87,7 +87,12 @@ export const login = async (req, res) => {
 // Logout a user
 export const logout = async (req, res) => {
     try {
-        return res.status(200).cookie("token", "", {maxAge: 0}).json({message: 'Logged Out Successfully'})
+        return res.status(200).cookie("token", "", {
+            maxAge: 0,
+            httpOnly: true,
+            secure: true,
+            sameSite: "none",
+        }).json({message: 'Logged Out Successfully'})
     } catch (error) {
         console.log(error);
     }
